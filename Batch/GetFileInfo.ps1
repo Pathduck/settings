@@ -7,7 +7,7 @@
 .PARAMETER Path
     The target directory to scan. Defaults to the current working directory ($PWD).
 .PARAMETER SortBy
-    The column to sort results by. Valid choices: Path, FileName, Modified, CompanyName, Description. Default is FileName.
+    The column to sort results by. Valid choices: Path, FileName, Version, Modified, CompanyName, Description. Default is FileName.
 .PARAMETER Descending
     Sorts the output in descending order when specified.
 .PARAMETER Recurse
@@ -32,7 +32,7 @@ param(
     [string]$Path = $PWD,
 
     [Parameter(Position = 1)]
-    [ValidateSet("Path", "FileName", "Modified", "CompanyName", "Description")]
+    [ValidateSet("Path", "FileName", "Modified", "Version", "CompanyName", "Description")]
     [string]$SortBy = "FileName",
 
     [switch]$Descending,
@@ -60,6 +60,7 @@ $Results = Get-ChildItem -Path $SearchPath -Include $FormattedExtensions -File -
     [PSCustomObject]@{
         Path        = $_.DirectoryName
         FileName    = $_.Name
+        Version     = $_.VersionInfo.FileVersionRaw
         Modified    = $_.LastWriteTime
         CompanyName = $_.VersionInfo.CompanyName
         Description = $_.VersionInfo.FileDescription

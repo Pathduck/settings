@@ -305,7 +305,7 @@ if "%filetype%"=="webp" (
 
 :: Executing the encoding command
 echo %green%Encoding animation...%off%
-ffmpeg -v %loglevel% %trim% -i "%input%" -thread_queue_size 512 -i "%palette%" ^
+ffmpeg -v %loglevel% %trim% -i "%input%" -i "%palette%" ^
 -lavfi "%filters% [x]; [x][1:v] %decode%%errordiff%%ditherenc%%bayer%" ^
 -f %filetype% %type_opts% -loop 0 -plays 0 -y "%output%"
 

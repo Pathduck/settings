@@ -169,7 +169,7 @@ elif [[ $fps -le 1 ]]; then
 	echo "${red:-}Framerate (-f) must be greater than 0.${off:-}"; exit 1
 fi
 
-# Putting together command to generate palette
+# Putting together filters
 palette="$WD/palette_%05d.png"
 filters="fps=$fps"
 [[ -n $crop ]] && filters+=",crop=$crop"
@@ -284,7 +284,7 @@ fi
 
 # Executing the encoding command
 echo "${green:-}Encoding animation...${off:-}"
-ffmpeg -v "${loglevel}" "${trim[@]}" -i "${input}" -thread_queue_size 512 -i "${palette}" \
+ffmpeg -v "${loglevel}" "${trim[@]}" -i "${input}" -i "${palette}" \
 -lavfi "${filters} [x]; [x][1:v] ${decode}${errordiff:-}${ditherenc}${bayer}" \
 -f "${filetype}" "${type_opts[@]}" -loop 0 -plays 0 -y "${output}"
 

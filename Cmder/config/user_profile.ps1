@@ -10,18 +10,16 @@
     λ <PostPrompt> |
 #>
 
-[ScriptBlock]$PrePrompt = {
-
-}
+[ScriptBlock]$PrePrompt = {}
 
 # Replace the cmder prompt entirely with this.
 # [ScriptBlock]$CmderPrompt = {}
 
-[ScriptBlock]$PostPrompt = {
-
-}
+[ScriptBlock]$PostPrompt = {}
 
 ## <Continue to add your own>
+# Exit with Ctrl+D
+Set-PSReadLineKeyHandler -Key Ctrl+d -Function DeleteCharOrExit
 
 # # Delete default powershell aliases that conflict with bash commands
 # if (get-command git) {
