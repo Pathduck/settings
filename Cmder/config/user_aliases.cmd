@@ -17,6 +17,7 @@ egrep=grep -E $*
 far=d:\bin\FarManager\Far.exe $*
 ga=git add -A $*
 gc=git commit $*
+gd=git diff $*
 gg=global /V /1 /E .git $*
 gl=git hist $*
 grep=grep --color --ignore-case $*
