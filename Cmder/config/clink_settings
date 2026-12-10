@@ -172,4 +172,3 @@ suggestionlist.default = True
 # name: Support Windows' Ctrl-Alt substitute for AltGr
 # type: boolean
 terminal.use_altgr_substitute = False
-

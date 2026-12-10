@@ -18,18 +18,20 @@
 Set-PSReadLineKeyHandler -Key Ctrl+d -Function DeleteCharOrExit
 
 # Delete default powershell aliases that conflict with bash commands
- if (get-command git) {
-     del -force alias:cat
-     del -force alias:clear
-     del -force alias:cp
-     del -force alias:diff
-     del -force alias:echo
-     del -force alias:kill
-     del -force alias:ls
-     del -force alias:mv
-     del -force alias:ps
-     del -force alias:pwd
-     del -force alias:rm
-     del -force alias:sleep
-     del -force alias:tee
- }
+if (get-command git) {
+    del -force alias:cat
+    del -force alias:clear
+    del -force alias:cp
+    del -force alias:diff
+    del -force alias:echo
+    del -force alias:kill
+    del -force alias:ls
+    del -force alias:mv
+    del -force alias:ps
+    del -force alias:pwd
+    del -force alias:rm
+    del -force alias:sleep
+    del -force alias:tee
+    del -force alias:curl
+    del -force alias:wget
+}
