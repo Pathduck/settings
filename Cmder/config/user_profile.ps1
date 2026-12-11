@@ -14,24 +14,60 @@
 # [ScriptBlock]$CmderPrompt = {}
 [ScriptBlock]$PostPrompt = {}
 
-# Exit with Ctrl+D
+# PSReadLine
+Set-PSReadLineOption -BellStyle Visual
+Set-PSReadLineOption -PredictionViewStyle ListView
+Set-PSReadLineOption -HistorySearchCursorMovesToEnd
+Set-PSReadLineKeyHandler -Key Tab -Function Complete
+Set-PSReadLineKeyHandler -Key Ctrl+m -Function CaptureScreen
 Set-PSReadLineKeyHandler -Key Ctrl+d -Function DeleteCharOrExit
+Set-PSReadLineKeyHandler -Key UpArrow -Function HistorySearchBackward
+Set-PSReadLineKeyHandler -Key DownArrow -Function HistorySearchForward
+
+# Posh Git
+$Env:POSHGIT_CYGWIN_WARNING = $false
+
+# AdvancedHistory
+Import-Module AdvancedHistory
+Enable-AdvancedHistory 'Ctrl+Shift+UpArrow'
+
+# Posh Git
+$Env:POSHGIT_CYGWIN_WARNING = $false
+
+# Functions
+function sslscan { & d:\bin\tools\sslscan.exe --no-cipher-details --no-ciphersuites --no-compression --no-fallback --no-groups --no-heartbleed --no-renegotiation $args }
+function js { jotta-share.cmd $args }
 
 # Delete default powershell aliases that conflict with bash commands
 if (get-command git) {
-    del -force alias:cat
-    del -force alias:clear
-    del -force alias:cp
-    del -force alias:diff
-    del -force alias:echo
-    del -force alias:kill
-    del -force alias:ls
-    del -force alias:mv
-    del -force alias:ps
-    del -force alias:pwd
-    del -force alias:rm
-    del -force alias:sleep
-    del -force alias:tee
-    del -force alias:curl
-    del -force alias:wget
+	# Git aliases
+	del -force alias:gc
+	del -force alias:gl
+	function git-status { & git status $args }; Set-Alias "gs" "git-status"
+	function git-commit { & git commit $args }; Set-Alias "gc" "git-commit"
+	function git-diff { & git diff $args }; Set-Alias "gd" "git-diff"
+	function git-add-all { & git add -A $args }; Set-Alias "ga" "git-add-all"
+	function git-log { & git hist $args }; Set-Alias "gl" "git-log"
+	function git-whatchanged { & git hist --raw --no-merges $args }; Set-Alias "gw" "git-whatchanged"
+
+	del -force alias:cat
+	del -force alias:clear
+	del -force alias:cp
+	del -force alias:diff
+	del -force alias:echo
+	del -force alias:kill
+	del -force alias:mv
+	del -force alias:ps
+	del -force alias:pwd
+	del -force alias:rm
+	del -force alias:sleep
+	del -force alias:tee
+	del -force alias:curl
+	del -force alias:wget
+
+   # Linux 'ls'
+	del -force alias:ls
+	function ls { & ls.exe --color=auto --group-directories-first $args };
+	function ll { & ls.exe -l --color=auto --group-directories-first $args };
+	function la { & ls.exe -la --color=auto --group-directories-first $args };
 }
