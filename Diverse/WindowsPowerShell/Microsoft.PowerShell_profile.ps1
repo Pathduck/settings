@@ -44,24 +44,29 @@ function js { & jotta-share.cmd $args }
 	function git-log { & git hist $args }; Set-Alias "gl" "git-log"
 	function git-whatchanged { & git hist --raw --no-merges $args }; Set-Alias "gw" "git-whatchanged"
 
-    del -force alias:cat
-    del -force alias:clear
-    del -force alias:cp
-    del -force alias:diff
-    del -force alias:echo
-    del -force alias:kill
-    del -force alias:mv
-    del -force alias:ps
-    del -force alias:pwd
-    del -force alias:rm
-    del -force alias:sleep
-    del -force alias:tee
-    del -force alias:curl
-    del -force alias:wget
+	del -force alias:cat
+	del -force alias:clear
+	del -force alias:cp
+	del -force alias:diff
+	del -force alias:echo
+	del -force alias:kill
+	del -force alias:mv
+	del -force alias:ps
+	del -force alias:pwd
+	del -force alias:rm
+	del -force alias:sleep
+	del -force alias:tee
+	del -force alias:curl
+	del -force alias:wget
 
-   # Linux 'ls'
+	# Bash 'ls'
 	del -force alias:ls
 	function ls { & ls.exe --color=auto --group-directories-first $args };
 	function ll { & ls.exe -l --color=auto --group-directories-first $args };
 	function la { & ls.exe -la --color=auto --group-directories-first $args };
+
+	# Bash file commands
+	function cp { & cp.exe -i $args };
+	function mv { & mv.exe -i $args };
+	function rm { & rm.exe -i $args };
 }

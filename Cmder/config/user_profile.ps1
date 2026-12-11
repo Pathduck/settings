@@ -65,7 +65,7 @@ if (get-command git) {
 	del -force alias:curl
 	del -force alias:wget
 
-   # Linux 'ls'
+	# Linux 'ls'
 	del -force alias:ls
 	function ls { & ls.exe --color=auto --group-directories-first $args };
 	function ll { & ls.exe -l --color=auto --group-directories-first $args };
