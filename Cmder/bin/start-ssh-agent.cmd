@@ -40,7 +40,7 @@
     @REM Connect up the current ssh-agent
     @IF [!SSH_AGENT_PID!] == []  @(
         @ECHO Removing old ssh-agent sockets
-        @FOR %%s IN (%USERPROFILE%\.ssh\agent\s.*) DO @DEL /q "%%s" 2>nul
+        @FOR %%s IN (%USERPROFILE%\.ssh\agent\s.*) DO @DEL /a /q "%%s" 2>nul
     ) ELSE  @(
         @ECHO Found ssh-agent at !SSH_AGENT_PID!
         @FOR %%s IN (%USERPROFILE%\.ssh\agent\s.*) DO @(
