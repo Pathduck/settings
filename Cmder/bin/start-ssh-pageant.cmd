@@ -22,6 +22,8 @@
 @REM    SSH_AUTH_SOCK=/tmp/.ssh-pageant-USERNAME
 @REM
 
+@set SSH_AUTH_SOCK=%USERPROFILE%/.ssh/agent/.ssh-pageant-%USERNAME%
+
 @REM Enable extensions, the `verify` call is a trick from the setlocal help
 @VERIFY other 2>nul
 @SETLOCAL EnableDelayedExpansion

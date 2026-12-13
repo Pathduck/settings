@@ -25,7 +25,6 @@ gs=git status $*
 gw=git hist --raw --no-merges $*
 home=cd /d "%USERPROFILE%"
 js=jotta-share.cmd $*  
-kill=pskill $*
 la=ls -la --color=auto --group-directories-first $*
 ll=ls -l --color=auto --group-directories-first $*
 ls=ls --color=auto --group-directories-first $*

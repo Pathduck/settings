@@ -14,7 +14,7 @@
     @REM Get the ssh-agent executable
     @FOR %%i IN ("ssh-agent.exe") DO @SET SSH_AGENT=%%~$PATH:i
     @IF NOT EXIST "!SSH_AGENT!" @(
-        @FOR %%s IN ("!GIT!") DO @SET GIT_DIR=%%~dps
+        @FOR %%s IN ("%GIT%") DO @SET GIT_DIR=%%~dps
         @FOR %%s IN ("!GIT_DIR!") DO @SET GIT_DIR=!GIT_DIR:~0,-1!
         @FOR %%s IN ("!GIT_DIR!") DO @SET GIT_ROOT=%%~dps
         @FOR %%s IN ("!GIT_ROOT!") DO @SET GIT_ROOT=!GIT_ROOT:~0,-1!
@@ -26,6 +26,7 @@
     @FOR %%s in ("!BIN_DIR!") DO @SET BIN_DIR=!BIN_DIR:~0,-1!
     @FOR /D %%s in ("!BIN_DIR!\ssh-add.exe") DO @SET SSH_ADD=%%~s
     @IF NOT EXIST "!SSH_ADD!" @GOTO ssh-agent-done
+
     @REM Check if the agent is running
     @FOR /f "tokens=1-2" %%a IN ('tasklist /fi "imagename eq ssh-agent.exe"') DO @(
         @ECHO %%b | @FINDSTR /r /c:"[0-9][0-9]*" > NUL
@@ -45,8 +46,8 @@
         @ECHO Found ssh-agent at !SSH_AGENT_PID!
         @FOR %%s IN (%USERPROFILE%\.ssh\agent\s.*) DO @(
             @SET SSH_AUTH_SOCK=%%s
-            @SET SSH_AUTH_SOCK=!SSH_AUTH_SOCK:%USERPROFILE%=~!
-            @SET SSH_AUTH_SOCK=!SSH_AUTH_SOCK:\=/!
+            REM @SET SSH_AUTH_SOCK=!SSH_AUTH_SOCK:%USERPROFILE%=~!
+            REM @SET SSH_AUTH_SOCK=!SSH_AUTH_SOCK:\=/!
         )
         @IF NOT [!SSH_AUTH_SOCK!] == [] @(
             @ECHO Found ssh-agent socket at !SSH_AUTH_SOCK!
