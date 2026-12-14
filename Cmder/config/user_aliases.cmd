@@ -20,6 +20,7 @@ gc=git commit $*
 gd=git diff $*
 gg=global /V /1 /E .git $*
 gl=git hist $*
+gp=git push $*  
 grep=grep --color --ignore-case $*
 gs=git status $*
 gw=git hist --raw --no-merges $*
